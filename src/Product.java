@@ -9,6 +9,9 @@ public class Product {
     int id;
 
     // TODO Task 3: constants
+    static final double VAT = 0.07;
+    static final int LOW_STOCK = 5;
+    static final int MAX_STOCK = 500;
 
     Product(String code, String name, double price, int stock, String category) {
         this.code = code;
@@ -35,17 +38,17 @@ public class Product {
     }
 
     double priceWithVat() {
-        return price * 1.07;                            // TODO Task 3
+        return price * (1 + VAT);                            // TODO Task 3
     }
 
     boolean isLowStock() {
-        return stock < 5;                               // TODO Task 3
+        return stock < LOW_STOCK;                               // TODO Task 3
     }
 
     void restock(int amount) {
         if (amount <= 0) return;
         stock = stock + amount;
-        if (stock > 500) stock = 500;                   // TODO Task 3
+        if (stock > MAX_STOCK) stock = MAX_STOCK;                   // TODO Task 3
     }
 
     // TODO Task 2: static methods
