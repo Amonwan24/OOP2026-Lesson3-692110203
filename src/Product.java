@@ -49,4 +49,14 @@ public class Product {
     }
 
     // TODO Task 2: static methods
+    static int getTotalProducts() {
+        return totalProducts;
+    }
+
+    static Product cheaper(Product a, Product b) {
+        if (a.price <= b.price) {
+            return a;
+        }
+        return b;
+    }
 }
